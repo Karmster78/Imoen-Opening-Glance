@@ -1,0 +1,116 @@
+BACKUP ~classic-bg2-restorations/backup~
+AUTHOR ~Classic BG2 Restorations~
+VERSION ~v1.0.0~
+
+BEGIN ~Classic BG2 Restorations: Imoen's opening cage glance~
+DESIGNATED 0
+REQUIRE_PREDICATE GAME_IS ~bg2ee~ ~This component requires standalone BG2:EE.~
+
+// Require the unique original entrance/handoff region of the supplied
+// clean or modded EE scripts. Do not distribute or overwrite an existing
+// helper script, and do not overwrite CUTSKIP2.BCS.
+ACTION_IF FILE_EXISTS_IN_GAME ~CBRIMGLN.BCS~ BEGIN
+  FAIL ~CBRIMGLN.BCS already exists. Uninstall the earlier component or check the resource before installing.~
+END
+
+// Generate a new cutscene from the installed script's actual actions.
+// It runs on Imoen directly, not through a succession of ActionOverride
+// commands. Preserve the installed game's dialogue/skip handoff variant.
+COPY_EXISTING ~NEWGAME.BCS~ ~override/CBRIMGLN.BCS~
+  SET cbr_matches = 0
+  SET cbr_at = 0
+  SET cbr_len = 0
+  PATCH_FOR_EACH nl IN ~%LNL%~ ~%WNL%~ BEGIN
+    SPRINT cbr_body ~AC%nl%143OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "DOOR11"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%23OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 3405 2924 0 0"" "" AC%nl%AC%nl%84OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%83OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%5 0 0 0 0"" "" AC%nl%AC%nl%183OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%22OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 21 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%196OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Cell03"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%143OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Cell03"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%183OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%287OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%387OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%30OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"GLOBALBD_CUTSCENE_BREAKABLE" "" AC%nl%AC%nl%352OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%4 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_extra ~AC%nl%122OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_dialogue ~AC%nl%8OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 21 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_destroy ~AC%nl%111OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%RE%nl%RS%nl%CR%nl%~
+    COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_dialogue%%cbr_destroy%~ cbr_mod_count
+    COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_extra%%cbr_dialogue%%cbr_destroy%~ cbr_clean_count
+    SET cbr_matches = cbr_matches + cbr_mod_count + cbr_clean_count
+    PATCH_IF (cbr_mod_count > 0) BEGIN
+      SET cbr_at = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_dialogue%%cbr_destroy%~)
+      SET cbr_len = STRING_LENGTH ~%cbr_body%%cbr_dialogue%~
+      SPRINT cbr_nl ~%nl%~
+    END
+    PATCH_IF (cbr_clean_count > 0) BEGIN
+      SET cbr_at = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_extra%%cbr_dialogue%%cbr_destroy%~)
+      SET cbr_len = STRING_LENGTH ~%cbr_body%%cbr_extra%%cbr_dialogue%~
+      SPRINT cbr_nl ~%nl%~
+    END
+  END
+  PATCH_IF (cbr_matches != 1) BEGIN
+    PATCH_FAIL ~Expected one unmodified Imoen entrance and dialogue tail; found %cbr_matches%. Uninstall the earlier timing test before retrying.~
+  END
+  SET cbr_end = cbr_at + cbr_len
+  SET cbr_remainder = BUFFER_LENGTH - cbr_end
+  DELETE_BYTES cbr_end cbr_remainder
+  DELETE_BYTES 0 cbr_at
+  // Every Imoen name in the guarded tail is an action override source;
+  // clear the source object so it runs on the cutscene actor herself.
+  COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~"Imoen"OB~ cbr_actors
+  PATCH_IF (cbr_actors != 11) AND (cbr_actors != 12) BEGIN
+    PATCH_FAIL ~Unexpected number of Imoen action overrides: %cbr_actors%.~
+  END
+  REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~"Imoen"OB~ ~""OB~
+  SPRINT cbr_wait_old ~AC%cbr_nl%83OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%5 0 0 0 0"" "" AC%cbr_nl%~
+  SPRINT cbr_wait_new ~AC%cbr_nl%83OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%10 0 0 0 0"" "" AC%cbr_nl%~
+  COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_wait_old%~ cbr_waits
+  PATCH_IF (cbr_waits != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one direct five-update wait in the entrance.~
+  END
+  REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%cbr_wait_old%~ ~%cbr_wait_new%~
+  SPRINT cbr_header ~SC%cbr_nl%CR%cbr_nl%CO%cbr_nl%TR%cbr_nl%16419 0 0 0 0 "" "" OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%TR%cbr_nl%CO%cbr_nl%RS%cbr_nl%RE%cbr_nl%100AC%cbr_nl%127OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%0 0 0 0 0"" "" AC%cbr_nl%~
+  SPRINT cbr_footer ~RE%cbr_nl%RS%cbr_nl%CR%cbr_nl%SC%cbr_nl%~
+  SET cbr_header_len = STRING_LENGTH ~%cbr_header%~
+  SET cbr_footer_len = STRING_LENGTH ~%cbr_footer%~
+  INSERT_BYTES 0 cbr_header_len
+  WRITE_ASCIIE 0 ~%cbr_header%~
+  SET cbr_end = BUFFER_LENGTH
+  INSERT_BYTES cbr_end cbr_footer_len
+  WRITE_ASCIIE cbr_end ~%cbr_footer%~
+  PATCH_PRINT ~Created CBRIMGLN.BCS: direct Imoen sequence and ten-update pause.~
+
+// Replace only that entrance/handoff region in NEWGAME with a call to
+// the new cutscene. CSJon's original DestroySelf and all other actions remain.
+COPY_EXISTING ~NEWGAME.BCS~ ~override~
+  SET cbr_matches = 0
+  SET cbr_at = 0
+  SET cbr_len = 0
+  PATCH_FOR_EACH nl IN ~%LNL%~ ~%WNL%~ BEGIN
+    SPRINT cbr_body ~AC%nl%143OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "DOOR11"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%23OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 3405 2924 0 0"" "" AC%nl%AC%nl%84OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%83OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%5 0 0 0 0"" "" AC%nl%AC%nl%183OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%22OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 21 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%196OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Cell03"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%143OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Cell03"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%183OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%287OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%387OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%AC%nl%30OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"GLOBALBD_CUTSCENE_BREAKABLE" "" AC%nl%AC%nl%352OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%4 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_extra ~AC%nl%122OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_dialogue ~AC%nl%8OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 "Imoen"OB%nl%OB%nl%0 0 0 0 0 0 0 21 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%~
+    SPRINT cbr_destroy ~AC%nl%111OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%OB%nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%nl%0 0 0 0 0"" "" AC%nl%RE%nl%RS%nl%CR%nl%~
+    COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_dialogue%%cbr_destroy%~ cbr_mod_count
+    COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_extra%%cbr_dialogue%%cbr_destroy%~ cbr_clean_count
+    SET cbr_matches = cbr_matches + cbr_mod_count + cbr_clean_count
+    PATCH_IF (cbr_mod_count > 0) BEGIN
+      SET cbr_at = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_dialogue%%cbr_destroy%~)
+      SET cbr_len = STRING_LENGTH ~%cbr_body%%cbr_dialogue%~
+      SPRINT cbr_nl ~%nl%~
+    END
+    PATCH_IF (cbr_clean_count > 0) BEGIN
+      SET cbr_at = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%cbr_body%%cbr_extra%%cbr_dialogue%%cbr_destroy%~)
+      SET cbr_len = STRING_LENGTH ~%cbr_body%%cbr_extra%%cbr_dialogue%~
+      SPRINT cbr_nl ~%nl%~
+    END
+  END
+  PATCH_IF (cbr_matches != 1) BEGIN
+    PATCH_FAIL ~Expected one unmodified Imoen entrance and dialogue tail; found %cbr_matches%. Uninstall the earlier timing test before retrying.~
+  END
+  SPRINT cbr_call ~AC%cbr_nl%120OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%OB%cbr_nl%0 0 0 0 0 0 0 0 0 0 0 0 ""OB%cbr_nl%0 0 0 0 0"CBRIMGLN" "" AC%cbr_nl%~
+  SET cbr_original_size = BUFFER_LENGTH
+  SET cbr_call_len = STRING_LENGTH ~%cbr_call%~
+  DELETE_BYTES cbr_at cbr_len
+  INSERT_BYTES cbr_at cbr_call_len
+  WRITE_ASCIIE cbr_at ~%cbr_call%~
+  PATCH_IF (BUFFER_LENGTH != (cbr_original_size - cbr_len + cbr_call_len)) BEGIN
+    PATCH_FAIL ~Entrance replacement length check failed.~
+  END
+  COUNT_REGEXP_INSTANCES CASE_SENSITIVE EXACT_MATCH ~%cbr_call%~ cbr_calls
+  PATCH_IF (cbr_calls != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one Imoen sub-cutscene call.~
+  END
+  PATCH_PRINT ~NEWGAME.BCS: delegated only Imoen's entrance and dialogue handoff.~
+BUT_ONLY_IF_IT_CHANGES
