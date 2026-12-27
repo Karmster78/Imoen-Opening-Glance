@@ -1,34 +1,16 @@
-# Testing and compatibility
+# Testing Imoen's Opening Glance
 
-## Confirmed so far
+## v1.1.0-test.2
 
-- [x] Visible pause in a Windows 11 BG2:EE 2.6.6.0 installation with many mods.
-- [x] Visible pause in a clean Windows 11 BG2:EE 2.6.6.0 installation.
-- [x] Offline patch transformation checks against supplied clean and
-  modded EE script variants (LF and CRLF).
-- [x] Offline guards reject absent, duplicate and already-patched
-  entrance patterns.
-- [x] Public package uses the exact tested v1.0.0 TP2, byte for byte.
+On standalone GOG BG2:EE 2.7.3.0 under Windows 11, the author confirmed that the opening played normally and that Escape skipped the cutscene during Irenicus's speech, as Imoen came through the door and during her pause.
 
-## Regression checks to confirm before advertising a stable release
+Installer checks with Windows WeiDU 249 covered installation, removal, reinstallation, script comparisons and failures on unexpected inputs. The [full test record](classic-bg2-restorations/TESTS.md) includes the standalone and EET cases, reference hashes and rollback checks.
 
-Use a backed-up, fresh standalone BG2:EE installation.
+## Additional reports welcome
 
-- [ ] Normal dialogue starts, Imoen joins as intended, and player control
-  resumes after the introduction.
-- [ ] Escape/cutscene skipping functions where the game permits skipping,
-  including immediately before/during/after the changed sequence.
-- [ ] Save, reload and continue playing the beginning of the dungeon.
-- [ ] WeiDU uninstallation restores the previous script and removes the
-  generated helper; a fresh game exhibits the unmodified behavior again.
+- After each skip, check that the cell opens, dialogue starts only once, the interface returns and the player can move.
+- Save, reload and leave the room. Repeat after uninstalling on a test copy.
+- For EET, test both a direct Shadows of Amn start and a Siege of Dragonspear campaign transition.
+- For older EE versions, multiplayer or another opening-scene mod, include your versions and install order.
 
-## Future compatibility checks
-
-- [ ] Windows XP with standalone BG2:EE 2.5.16.6 and a compatible 32-bit WeiDU.
-- [ ] EET opening script comparison and integration.
-- [ ] EET standalone SoA start, if available, and normal SoD-to-SoA
-  campaign transition.
-- [ ] Compatibility with other mods that alter the opening cutscene.
-
-The supported game restriction and script guards should remain enabled until
-an EET-aware implementation can be verified.
+Report the exact point where the result differed and share relevant log excerpts with personal paths removed. Earlier builds have their own [release history](CHANGELOG.md).

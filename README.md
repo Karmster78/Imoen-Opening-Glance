@@ -1,116 +1,41 @@
 # Imoen's Opening Glance
 
-**Version 1.0.0 · Baldur's Gate II: Enhanced Edition · WeiDU**
+A small WeiDU mod for **Baldur's Gate II: Enhanced Edition**. In the opening of *Shadows of Amn*, Imoen turns toward the cage and pauses before she comes to the protagonist's rescue. This mod makes that brief glance visible again.
 
-## About
+**[Download v1.1.0-test.2 for testing](https://github.com/Karmster78/Imoen-Opening-Glance/releases/download/v1.1.0-test.2/Imoen-Opening-Glance-v1.1.0-test.2.zip)** · [Release notes](RELEASE-NOTES.md) · [Test results](TESTING.md) · [Gibberlings Three discussion](https://www.gibberlings3.net/forums/topic/41782-mod-imoens-opening-glance-v100-%E2%80%93-classic-bg2-cutscene-restoration/)
 
-In the original Shadows of Amn opening, Imoen briefly stops and looks
-toward the cage on the way to rescue the protagonist. This small moment
-helps establish both Imoen's character and the unsettling atmosphere
-of Irenicus's dungeon. In the Enhanced Edition, the glance can pass
-without a visible pause.
+Use the named ZIP above. The original `v1.1.0-test.2` tag points to the v1.0.0 commit, so GitHub's two automatic **Source code** downloads on that release contain the older installer. The [mod folder here](classic-bg2-restorations/) contains the four files from the published test ZIP.
 
-Imoen's Opening Glance restores that brief beat. The goal is to preserve
-the original presentation, not to add new dialogue, cinematics or
-character modifications.
+## Install on Windows
+
+1. Close the game. Use a backup or a separate test copy. If you have an older version installed, uninstall it with its existing setup and backup files before replacing the mod folder.
+2. Extract the named ZIP into the game directory containing `chitin.key`. If you downloaded the repository instead, copy the entire `classic-bg2-restorations` folder into that directory.
+3. Place a trusted [Windows WeiDU executable](https://github.com/WeiDUorg/weidu/releases) beside `chitin.key` and name it `setup-classic-bg2-restorations.exe`. This pre-release does not bundle WeiDU or require EEex.
+4. Run the setup, choose your game language if prompted and install component **0**, *Imoen's opening cage glance*.
+5. Start a fresh *Shadows of Amn* game and watch Imoen's entrance.
+
+To uninstall, run the same setup and choose **U** for component 0. Keep the backup folder intact until WeiDU finishes. If the installer cannot recognize the scene, keep the debug log and check for other mods that change or skip the opening.
 
 ## Compatibility
 
-| Game | Status |
+| Installation | Evidence for v1.1.0-test.2 |
 | --- | --- |
-| Standalone BG2:EE 2.6.6.0 on Windows 11, unmodified | Glance confirmed in-game |
-| Standalone BG2:EE 2.6.6.0 on Windows 11, extensively modded | Glance confirmed in-game |
-| BG2:EE 2.5.16.6 / Windows XP | Not yet tested |
-| Enhanced Edition Trilogy (EET) | Not supported by v1.0.0 |
-| Original BG2 / other games | Not intended for use |
+| GOG BG2:EE 2.7.3.0, Windows 11 | The author confirmed the normal opening and Escape skips at three points. |
+| BG2:EE 2.6.6.0 | Installer checks passed with stock and modded resources. |
+| EET v15.0 | Experimental. Resource checks passed. A campaign transition still needs a playtest. |
+| Older EE builds and multiplayer | Further testing needed for this version. |
+| Classic BG2 | Outside the scope of this component. |
 
-The full cutscene-skip and uninstall regression checks have not yet
-been independently confirmed. No claim is made for other game versions,
-operating systems or combinations of mods.
+## For reviewers
 
-There is no EEex dependency. The installer is designed to reject
-unrecognized entrance-script variants and an existing helper resource
-rather than unconditionally overwrite them.
+The original and Enhanced Edition scripts both contain a turn and a short wait. The [BAF scene](classic-bg2-restorations/cbrimgln.baf) lets Imoen perform the entrance directly and uses a ten-update pause. The [WeiDU installer](classic-bg2-restorations/setup-classic-bg2-restorations.tp2) checks for a single supported ending of CSJon's response in `NEWGAME.BCS`. It leaves his cleanup in place and compiles the helper locally. It does not modify `CUTSKIP2.BCS`.
 
-Install after mods that change the Shadows of Amn opening sequence.
-Other opening-cutscene changes or dungeon-skipping mods may conflict.
-If the expected entrance sequence is not present, the component
-will refuse installation. Do not bypass the guard.
+The intended gameplay is unchanged from v1.0.0 on the two standalone scripts compared. If the existing mod works for you, there is no need to upgrade for this test.
 
-## Installation (Windows)
-
-1. Close the game and back up your installation.
-2. If a prior Classic BG2 Restorations test version is installed, uninstall
-   it using its existing WeiDU installer **before replacing the mod files**.
-3. Extract this archive into the BG2:EE game directory containing
-   `chitin.key`. Keep the `classic-bg2-restorations` folder intact.
-4. This source-only release does not redistribute WeiDU. Download a
-   trusted Windows WeiDU executable from the
-   [official WeiDU releases](https://github.com/WeiDUorg/weidu/releases).
-   Alternatively, copy a working WeiDU setup executable from an existing
-   mod in the same installation. Name the copy
-   `setup-classic-bg2-restorations.exe`, beside `chitin.key`.
-5. Run `setup-classic-bg2-restorations.exe` and install component 0:
-   **Classic BG2 Restorations: Imoen's opening cage glance**.
-6. Start a fresh Shadows of Amn game, and watch the opening cutscene
-   without skipping it.
-
-The installer's internal component name and folder are deliberately
-unchanged from the tested version. The public project name is
-Imoen's Opening Glance.
-
-The relevant file layout should be:
-
-    Baldur's Gate II Enhanced Edition/
-      chitin.key
-      setup-classic-bg2-restorations.exe   (supplied by the player)
-      classic-bg2-restorations/
-        setup-classic-bg2-restorations.tp2
-
-## Uninstallation
-
-Run the same setup executable and uninstall component 0 through WeiDU.
-Keep the component's backup folder until uninstallation is complete.
-Do not manually remove script resources or overwrite the game directory.
-A new game is recommended for testing the restored or unmodified opening.
-
-## Technical notes
-
-The patch modifies the installed `NEWGAME.BCS` and generates
-`CBRIMGLN.BCS` locally. It delegates a guarded part of the introduction to
-a cutscene run directly by Imoen and uses a ten-update wait. It preserves
-the surrounding parent script and the recognized dialogue handoff
-variant. It does not patch `CUTSKIP2.BCS`.
-
-The exact underlying engine-level cause of the lost pause is not
-established. The restored behavior, rather than that hypothesis,
-is the focus of this project.
-
-The source-only archive contains no complete game resources, game
-executables, videos, portraits, music or save files. It uses the player's
-installed resources and does not include WeiDU's executable.
-
-## Reporting problems
-
-Open an issue in the [GitHub repository](https://github.com/Karmster78/Imoen-Opening-Glance/issues). Include:
-- BG2:EE and WeiDU version, operating system, and whether EET is installed;
-- the observed behavior and whether the opening was skipped;
-- a relevant excerpt from `WeiDU.log` and the setup debug file.
-
-Please remove personal paths or other identifying information from logs
-before posting. If installation fails, retain the backup and do not
-manually force the patch.
+[Report an issue](https://github.com/Karmster78/Imoen-Opening-Glance/issues) with the game and WeiDU versions, operating system, mod order, observed behavior and skip timing if relevant. Remove personal paths from log excerpts before posting.
 
 ## Credits
 
-Concept, research, original-game comparison and gameplay testing: Matt (Karmster78).
+[Matt (Karmster78)](https://github.com/Karmster78) identified the original scene detail, compared the games, developed the concept and playtested the mod. ChatGPT (OpenAI) assisted with WeiDU development, documentation and resource testing. Matt used **GPT-6.3 Astra with Pro reasoning** for the v1.1.0-test.2 revision.
 
-Script development, technical implementation and documentation: ChatGPT (OpenAI).
-
-Developed collaboratively by Matt and ChatGPT.
-
-Project maintainer: [Karmster78](https://github.com/Karmster78).
-
-Imoen's Opening Glance is an unofficial fan-made modification, not a
-product of or endorsed by the original developers or rights holders.
-Baldur's Gate and its game assets belong to their respective owners.
+This is an unofficial fan modification. Baldur's Gate and its game assets belong to their respective owners.
