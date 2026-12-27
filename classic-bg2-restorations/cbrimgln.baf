@@ -1,0 +1,22 @@
+// Imoen performs the entrance herself. CSJon handles his own cleanup.
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("%actor%")
+    OpenDoor("DOOR11")
+    MoveToPoint([3405.2924])
+    Face(S)
+    SmallWait(10)
+    MultiPlayerSync()
+    MoveToObject(Player1)
+    Unlock("Cell03")
+    OpenDoor("Cell03")
+    MultiPlayerSync()
+    UnhideGUI()
+    SetCutSceneBreakable(FALSE)
+    SetGlobal("BD_CUTSCENE_BREAKABLE","GLOBAL",0)
+    SetAreaScript("",OVERRIDE)
+    %cbr_end_mode%
+    Dialogue(Player1)
+END
